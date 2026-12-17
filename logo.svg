@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="75 78 1080 1080" stroke="#111115" stroke-linejoin="round" stroke-linecap="round">
+  <title>AfterPayday — Duit Pop</title>
+  <defs>
+    <g id="rosette" fill="#3257f6" stroke="none">
+      <circle cy="-25" r="27"/><circle cx="-26" r="27"/><circle cy="25" r="27"/><circle cx="26" r="27"/>
+      <circle r="15" fill="#83efad"/>
+    </g>
+  </defs>
+  <path fill="#3257f6" stroke="none" d="M977 169Q985 153 993 168Q1008 219 1051 228Q1064 236 1052 243Q1009 253 999 307Q991 322 983 308Q971 256 925 248Q912 241 925 233Q969 220 977 169Z"/>
+  <path fill="#83efad" stroke-width="35" d="M106 533Q95 473 156 436C255 372 396 382 524 399C666 418 759 384 863 341C943 307 994 333 1011 405Q1052 605 1112 786C1138 863 1107 900 1042 929C864 1007 728 1020 562 995C445 977 360 1002 291 1027Q220 1052 203 975Z"/>
+  <path fill="none" stroke="#3257f6" stroke-width="23" d="M295 461Q400 442 520 463Q698 484 849 415C854 483 911 522 969 502Q994 627 1025 740C957 748 912 814 942 885Q813 952 649 933Q484 905 376 931C383 867 315 813 242 833L196 600C263 600 316 536 295 461Z"/>
+  <use href="#rosette" transform="translate(212 513) rotate(-7)"/>
+  <use href="#rosette" transform="translate(932 425) rotate(-11)"/>
+  <use href="#rosette" transform="translate(288 910) rotate(-8)"/>
+  <use href="#rosette" transform="translate(1016 824) rotate(-10)"/>
+  <ellipse cx="612" cy="697" rx="255" ry="248" fill="#ffe183" stroke-width="26"/>
+  <path d="M455 670C463 614 536 588 558 645M674 621C683 567 749 548 772 606" fill="none" stroke-width="34"/>
+  <path fill="#ffbd9f" stroke="none" d="M519 713Q630 707 739 668C772 801 698 901 609 860Q523 810 519 713Z"/>
+  <path fill="#ff817e" stroke="none" d="M563 826Q636 726 733 790C703 877 625 898 563 826Z"/>
+  <path d="M519 713Q630 707 739 668C774 799 697 901 609 860C555 834 519 765 519 713Z" fill="none" stroke-width="26"/>
+</svg>

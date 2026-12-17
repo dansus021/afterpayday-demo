@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 505" fill="none" stroke="#121116" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <path id="shine" d="M0 -29 Q4 -4 21 0 Q3 5 0 29 Q-4 4 -21 0 Q-3 -4 0 -29Z"/>
+  <g id="coin">
+    <path d="M-8 -38 C-38 -38 -38 38 -8 38 H4 C36 38 36 -38 4 -38Z" fill="#f69d24"/>
+    <path d="M-29 -18h10m-13 14h10m-9 15h10m-5 14h10" stroke-width="2.8"/>
+    <ellipse cx="5" rx="25" ry="38" fill="#ffda45"/>
+    <ellipse cx="5" rx="17" ry="28" stroke-width="2.5"/>
+    <path d="M7 -18v36M13 -10Q3 -18 0 -8Q-2 -3 6 0T11 10Q8 16 -1 10" stroke-width="3.6"/>
+  </g>
+  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle r="1.35" cx="2" cy="2" fill="#121116" stroke="none"/></pattern>
+ </defs>
+ <!-- sparks and loose change -->
+ <use href="#shine" transform="translate(55 188) scale(.84)" fill="#fff"/>
+ <use href="#shine" transform="translate(279 49) scale(.74)" fill="#121116"/>
+ <use href="#shine" transform="translate(26 369) scale(.63)" fill="#121116"/>
+ <use href="#shine" transform="translate(602 294) scale(.68)" fill="#121116"/>
+ <use href="#shine" transform="translate(463 285) scale(.63)" fill="white"/>
+ <use href="#coin" transform="translate(110 60) rotate(-33) scale(1.11)"/>
+ <path d="M50 60l-23 -9m31 24l-32 1m51 13l-23 8" stroke-width="3.6"/>
+ <use href="#coin" transform="translate(570 361) rotate(34) scale(.92)"/>
+ <path d="M601 379l8 -4m-16 19l18 3" stroke-width="3.4"/>
+ <!-- fluttering receipt -->
+ <g transform="translate(485 10) rotate(19)">
+  <path d="M0 8L10 1l9 7 10 -7 10 7 10 -7 10 7 11 -7C85 36 63 65 84 92l-11 7 -11 -5 -9 8 -11 -5 -9 8 -11 -5 -10 8 C-13 80 11 42 0 8Z" fill="#fff"/>
+  <path d="M15 25h34M14 36h46M13 47h44M13 58h28M16 76h18m10 0h14" stroke-width="3.3"/>
+ </g>
+ <path d="M449 39q-14 8 -21 21M439 68l8 -6M554 119l11 -10m-4 24l25 -5"/>
+ <!-- ground and speed -->
+ <ellipse cx="315" cy="470" rx="167" ry="10" fill="#121116" stroke="none"/>
+ <path d="M101 455h45m-67 0h7m-38 -19h46m-99 -128h71M34 326h78m-95 0h2m91 -149l73 -12M78 200l104 -20" stroke-width="3.6"/>
+ <!-- running legs -->
+ <path d="M284 268Q259 347 226 387Q195 378 161 357M344 264Q329 296 321 340Q350 365 411 387" stroke-width="26"/>
+ <path d="M270 319q-12 27 -25 38M312 367l24 14" stroke-width="3"/>
+ <!-- left shoe -->
+ <g transform="translate(164 362) rotate(31)">
+  <path d="M16 -27l41 7 -8 42 -38 -6Z" fill="#fff"/>
+  <path d="M37 -21L27 18m-1 -39L17 15" stroke-width="4"/>
+  <path fill="#3860ff" d="M11 -41Q35 -37 26 -21L18 15Q17 25 7 29Q-1 41 2 58C9 93 -58 96 -72 70Q-81 48 -62 2C-49 -34 -30 -52 11 -41Z"/>
+  <path d="M-45 -20Q-19 -41 8 -37L-5 19L-28 18Z" fill="url(#dots)" stroke="none"/>
+  <path d="M6 -39Q-6 -13 0 26Q23 32 25 14L31 -24Q32 -40 6 -39Z" fill="#749aff"/>
+  <path d="M-64 70C-75 40 -48 -26 -26 -39C-34 -46 -50 -44 -58 -34C-82 -6 -100 60 -78 78C-58 98 -14 91 -5 75Z" fill="#fffdfa"/>
+  <path d="M-61 37C-33 28 -14 42 0 56C15 88 -54 93 -69 67Z" fill="#fffdfa"/>
+  <path d="M-23 4q11 -3 30 3q7 6 0 11q-23 -5 -30 -3q-7 -3 0 -11Zm-4 19q16 -4 31 3q7 8 -1 11q-16 -6 -32 -2q-6 -4 2 -12Z" fill="#fff"/>
+  <path d="M-52 -6l-8 20" stroke-width="3"/>
+ </g>
+ <!-- right shoe -->
+ <g transform="translate(413 385) rotate(25)">
+  <path d="M-58 -23h48v44h-48Z" fill="white"/>
+  <path d="M-46 -22v42m9 -42v42"/>
+  <path fill="#3860ff" d="M-29 -28Q-16 -30 -11 -43C0 -84 32 -97 57 -81C98 -57 64 26 46 55C32 76 -13 58 -26 50Q-37 42 -29 26Q-20 7 -29 -28Z"/>
+  <path d="M-22 32Q5 28 22 -12L35 46Q24 76 -26 46Z" fill="url(#dots)" stroke="none"/>
+  <path d="M1 -62C31 -51 38 -34 36 -12L74 -29Q81 -92 44 -89Q18 -91 1 -62Z" fill="#fffdfa"/>
+  <path d="M-13 -43q19 -1 26 10q3 11 -7 10q-9 -9 -23 -10q-6 -6 4 -10Zm-8 18q18 0 25 9q5 11 -6 11q-10 -8 -23 -8q-8 -6 4 -12Z" fill="white"/>
+  <path d="M-26 -26Q-20 2 -32 30Q-40 37 -44 29Q-33 4 -39 -22Q-40 -32 -26 -26Z" fill="#749aff"/>
+  <path d="M11 59C-2 38 14 -49 43 -73C68 -93 86 -73 87 -51C89 -8 69 48 47 62Q25 76 11 59Z" fill="#fffdfa"/>
+  <path d="M24 60C8 44 31 -44 53 -65Q76 -86 85 -57C95 -32 68 48 49 60Q36 71 24 60Z" fill="#ffeac2"/>
+  <path d="M51 -57q4 10 19 12M39 -33q6 10 25 13M33 -9Q39 0 59 1M28 14q7 9 24 10M27 36q7 7 17 9" stroke-width="3.2"/>
+ </g>
+ <!-- banknote -->
+ <g transform="rotate(-12 309 203)">
+  <path d="M150 90C254 127 333 54 469 105Q422 180 461 299C359 262 284 346 148 302Q183 210 150 90Z" fill="#49bb7d"/>
+  <path d="M144 80C261 130 348 44 463 94Q416 177 454 289C347 254 263 338 141 291Q180 192 144 80Z" fill="#83efad"/>
+  <path d="M177 118Q220 128 285 114T416 98Q416 118 434 120Q409 190 430 249Q409 250 405 266Q350 262 294 277T188 285Q186 266 168 264Q187 207 172 145Q191 146 194 123" stroke-width="3.3"/>
+  <path d="M187 156Q200 155 206 135Q246 138 282 128Q218 161 232 232Q238 260 262 275L199 274Q194 259 182 257Q194 201 187 156ZM386 110Q395 111 403 112L414 132Q398 189 416 239L398 255L362 255Q418 199 386 110Z" fill="url(#dots)" stroke="none" opacity=".55"/>
+  <path d="M274 136Q228 174 258 242Q286 301 351 253Q410 212 372 141Q341 93 274 136Z" fill="#a1f8bf" stroke="#269863" stroke-width="3.2"/>
+  <g fill="#121116" stroke="none" font-family="Arial,sans-serif" font-weight="1000" font-size="32" letter-spacing="-2">
+   <text x="184" y="204">Rp</text>
+  </g>
+  <!-- face -->
+  <ellipse cx="297" cy="169" rx="26" ry="45" fill="white"/>
+  <ellipse cx="351" cy="166" rx="25" ry="44" fill="white"/>
+  <g fill="#121116" stroke="none">
+   <ellipse cx="307" cy="176" rx="14" ry="30"/>
+   <ellipse cx="361" cy="173" rx="14" ry="30"/>
+   <path d="M268 126Q271 99 300 105Q304 111 298 114Q284 111 268 126ZM337 105Q359 89 374 118Q358 107 340 114Q334 113 337 105Z"/>
+  </g>
+  <g fill="white" stroke="none"><ellipse cx="310" cy="163" rx="4.4" ry="7"/><ellipse cx="364" cy="160" rx="4.4" ry="7"/></g>
+  <path d="M282 220Q322 242 371 208Q355 280 314 260Q293 251 282 220Z" fill="#121116"/>
+  <path d="M307 254Q320 236 331 244Q345 234 353 243Q334 274 307 254Z" fill="#fe817e" stroke-width="3.2"/>
+  <path d="M275 225q0 -10 12 -11M364 204q10 -2 13 9" stroke-width="4"/>
+  <path d="M257 212l-7 8m16 -5l-5 6m125 -23l-5 8m14 -7l-4 6" stroke-width="2.8"/>
+ </g>
+ <!-- arms -->
+ <path d="M202 249Q142 224 103 265M420 196Q486 271 531 195" stroke-width="23"/>
+ <path d="M197 237q11 4 9 18m207 -53q0 -12 18 -14" stroke-width="3.6"/>
+ <!-- swinging back glove -->
+ <g transform="translate(87 266) rotate(21)">
+  <path d="M18 5Q33 -15 42 -5Q50 7 34 20L12 35Q-6 42 -19 29Q-45 31 -50 10Q-57 -11 -36 -20Q-21 -29 6 -23Z" fill="white"/>
+  <path d="M-35 -19Q-53 -15 -41 1Q-34 9 -20 7Q-36 18 -18 29M-21 6l11 -4M-10 13q20 1 29 -9"/>
+  <path d="M3 -33Q-8 -29 5 -15Q19 1 33 0Q42 2 43 -9Q23 -17 16 -32Q12 -37 3 -33Z" fill="#fff"/>
+  <path d="M28 -1Q-1 -19 -9 -1Q-14 10 -2 12Q7 11 12 7" fill="#fff"/>
+ </g>
+ <!-- pumping front glove -->
+ <g transform="translate(551 170) rotate(15)">
+  <path d="M-23 32Q-48 21 -43 1L-36 -20Q-32 -33 -16 -32Q-6 -52 9 -42Q23 -50 31 -37Q50 -35 47 -18Q55 -11 45 8Q40 28 16 37Z" fill="#fffdfa"/>
+  <path d="M8 -41Q0 -27 4 -21Q9 -13 20 -21L30 -36M20 -22Q17 -5 31 -10L46 -19M31 -10q-2 14 13 10"/>
+  <path d="M-41 8Q-44 -11 -30 -23Q-24 -29 -12 -25L11 -13Q23 -2 10 5Q4 8 -8 0Q2 10 -7 20" fill="white"/>
+  <path d="M-28 18Q-39 11 -44 22Q-47 36 -13 45Q19 54 25 42Q29 34 19 31Q-6 31 -28 18Z" fill="white"/>
+ </g>
+</svg>
+
+
+
