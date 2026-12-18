@@ -1,0 +1,78 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Atur gaji · AfterPayday</title>
+<style>
+*{box-sizing:border-box}body{--ink:#15151b;--paper:#fffaee;--card:white;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui;margin:auto;padding:18px;max-width:1000px}body.dark{--ink:#fff9ed;--paper:#181820;--card:#242431;color-scheme:dark}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}a{color:inherit}header a{font-size:23px;font-weight:950;letter-spacing:-1.4px;text-decoration:none}nav{margin:24px 0}button,input,select{font:inherit;color:inherit;background:var(--card);border:2px solid;border-radius:13px;padding:10px;min-width:0}button{cursor:pointer;font-weight:750;border-radius:30px;padding:9px 16px}button:hover{transform:translateY(-2px)}button.active,.go{background:#85f3ad;color:#111}input,select{width:100%;margin:4px 0 12px}label,small{font-size:14px;display:block}article,.banner{padding:clamp(16px,3vw,30px);border:2px solid;border-radius:24px;background:var(--card);box-shadow:4px 5px 0;margin-bottom:20px;min-width:0}h2,h3,p{margin:0 0 12px}h2{letter-spacing:-1px;line-height:1.2}.banner{background:#3257f6;color:white;border-color:#111;box-shadow:4px 5px #111;position:relative;overflow:hidden}.banner b{display:block;font-size:clamp(29px,6vw,62px);letter-spacing:-.055em;overflow-wrap:anywhere;line-height:1.25;margin:12px 0}.banner strong{color:#abffc9}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}svg{width:20%;float:right;transform:rotate(9deg)}progress{accent-color:#3257f6;width:100%;height:20px}output{display:block;font-weight:750;margin-bottom:12px}.notice{background:#ffe579;color:#15151b;padding:12px;border-radius:14px;margin:15px 0}.row{border-bottom:1px solid #8886;padding:10px 0;overflow-wrap:anywhere}.row span{max-width:100%}footer{margin:20px 0;font-size:14px} [hidden]{display:none!important}@media(max-width:680px){.grid{display:block}nav{gap:5px}nav button{font-size:14px;padding:9px}svg{width:68px}.banner b{font-size:clamp(23px,7vw,38px)}}
+</style>
+<header><a href="index.html">← AfterPayday.</a><button id="theme">Terang / gelap</button></header>
+<div id="status" class="notice"></div>
+<nav><button>Hari ini</button><button>Atur gaji</button><button>Simulasi</button><button>Belajar</button></nav>
+<section>
+<div class="banner">
+<svg viewBox="0 0 160 145" role="img" aria-label="Wally si dompet"><g stroke="#15151b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="28" width="128" height="98" rx="20" fill="#fa86ca"/><path fill="#85f3ad" d="M24 56L50 5l72 31-13 27Z"/><rect x="12" y="43" width="131" height="88" rx="18" fill="#ffe579"/><rect x="115" y="70" width="40" height="27" rx="12" fill="#fa86ca"/><path d="M129 83h1M47 73v9m41-9v9"/><path id="mouth" fill="none" d="M50 99q17 21 35 0"/></g></svg>
+<strong id="days"></strong><b id="daily"></b>Budget rata-rata per hari mulai sekarang
+<p id="voice"></p></div>
+<div class="grid"><article><h2>Uang bebas</h2><output id="free"></output><small>Saldo awal + pemasukan tambahan − uang yang disisihkan − belanja. Hari gajian berikutnya tidak dihitung.</small><div id="health"></div></article>
+<article><h2>Catat hari ini</h2><form id="entry"><select aria-label="Kategori" id="cat"><option>Kebutuhan</option><option>Keinginan</option><option>Pemasukan</option></select><input id="note" aria-label="Deskripsi" maxlength="50" placeholder="Misalnya makan siang" required><input aria-label="Nominal" id="cash" type="number" min="1" max="999999999999" placeholder="Rupiah" required><button class="go">Catat transaksi</button></form><div id="historyList"></div></article></div>
+</section>
+<section hidden><div class="grid"><article><h2>Mulai dari saldo sekarang</h2><form id="plan">
+<label>Saldo awal periode (Rp)<input id="balance" type="number" required min="0" max="999999999999"></label>
+<label>Gajian berikutnya<input id="date" type="date" required></label>
+<label>Tagihan wajib yang disisihkan (Rp)<input id="bill" type="number" min="0" required max="999999999999"></label>
+<label>Tabungan yang disisihkan (Rp)<input id="save" type="number" min="0" required max="999999999999"></label>
+<label>Gaya Wally<select id="tone"><option>Friendly</option><option>Professional</option><option>Sarcastic</option><option>Brutal</option></select></label>
+<label><input type="checkbox" id="persist" style="width:auto"> Ingat di browser ini (tanpa enkripsi)</label>
+<button class="go">Simpan rencana</button></form></article><article><h2>Hindari hitung dua kali</h2><p>Masukkan tagihan dan tabungan yang masih ada di saldo awal. Saat dibayar dari jatah itu, jangan catat lagi sebagai belanja. Transaksi di sini hanya untuk uang bebas.</p><p>Edit rencana mempertahankan transaksi pribadi. Untuk gaji baru, mulai periode kosong. Riwayat lama akan dihapus.</p><button id="reset">Hapus & mulai ulang</button></article></div></section>
+<section hidden><div class="grid"><article><h2>Kalau gue beli ini?</h2><label>Harga barang (Rp)<input id="price" type="number" min="0" value="350000"></label><output id="impact"></output><small>Simulasi ini tidak mengubah saldo.</small></article><article><h2>Investasi rutin</h2><label>Setoran akhir bulan (Rp)<input id="deposit" type="number" min="0" value="500000"></label><label>Asumsi hasil nominal per tahun (%)<input id="rate" type="number" step="any" min="-100" max="50" value="8"></label><label>Tahun<input id="years" type="number" min="1" max="50" value="10"></label><output id="future"></output><small>Simulasi DCA sederhana dengan hasil konstan dibagi 12. Belum termasuk biaya, pajak, dan inflasi. Harga nyata bisa turun. Tidak ada pembelian aset di sini.</small></article></div></section>
+<section hidden><div class="grid"><article><h2>50 / 30 / 20</h2><p>Elizabeth Warren dan Amelia Warren Tyagi dalam <i>All Your Worth</i> membagi pendapatan bersih ke kebutuhan, keinginan, dan masa depan (tabungan atau pembayaran utang tambahan).</p><label>Gaji bersih bulanan (Rp)<input id="salary" type="number" min="0" value="5000000"></label><output id="split"></output><small>Ini acuan fleksibel. Kalau kebutuhan wajib melebihi 50%, sesuaikan target. Jangan langsung menerapkan rasio gaji ke saldo tengah bulan.</small></article>
+<article><h2>Langkah berikutnya</h2><p id="lesson"></p><p><b>1 · Catat</b> pengeluaran tujuh hari. Baca <i>The Psychology of Money</i> karya Morgan Housel untuk mengenali kebiasaan belanja.</p><p><b>2 · Sisihkan</b> cadangan awal dan tinjau utang berbunga tinggi. Coba ubah nominal tabungan di Atur gaji.</p><p><b>3 · Pelajari risiko.</b> Bandingkan hasil negatif dan positif di Simulasi. Baca <i>The Little Book of Common Sense Investing</i> karya John Bogle dan cek konteks lokal di <a href="https://sikapiuangmu.ojk.go.id/" rel="noreferrer">OJK</a>.</p></article></div></section>
+<footer>Survive today. Build tomorrow. · Planner lokal terpisah dari analisis PDF. Tanpa penyimpanan, data hilang saat halaman ditutup atau dimuat ulang. <a href="index.html">Dashboard PDF</a></footer>
+<script>
+const $=id=>document.getElementById(id), rp=x=>'Rp'+Math.floor(x).toLocaleString('id-ID'), key='ap.plan.v1'
+const today=()=>{let d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
+const next=n=>new Date(today()+86400000*n).toISOString().slice(0,10)
+let model={balance:2400000,bill:800000,save:400000,date:next(15),tone:'Friendly',list:[],demo:true},remember=false
+try{let v=JSON.parse(localStorage.getItem(key));if(v&&Array.isArray(v.list)){model=v;remember=true}}catch{}
+const tabs=[...document.querySelectorAll('nav button')]
+function show(i){document.querySelectorAll('section').forEach((s,j)=>{s.hidden=i!==j;tabs[j].classList.toggle('active',i===j)});if(i===1)fields();scrollTo(0,0)}
+tabs.forEach((b,i)=>b.onclick=()=>show(i))
+$('theme').onclick=()=>document.body.classList.toggle('dark')
+function fields(){for(let k of ['balance','bill','save','date','tone'])$(k).value=model[k];$('date').min=next(1);$('persist').checked=remember}
+function sync(){
+ try{if(remember)localStorage.setItem(key,JSON.stringify(model));else localStorage.removeItem(key)}
+ catch{alert('Penyimpanan gagal. Data lama mungkin masih ada di browser.');remember=false}
+ render()
+}
+function calc(){
+ let left=model.balance-model.bill-model.save
+ for(let t of model.list)left+=t.cat==='Pemasukan'?t.amount:-t.amount
+ return [left,(Date.parse(model.date)-today())/86400000]
+}
+function render(){
+ let [left,d]=calc(),txt=(k,s)=>$(k).textContent=s
+ txt('status',model.demo?'Data contoh · Coba catat transaksi atau buka Atur gaji untuk mulai. Saat rencana pertama disimpan, contoh dihapus.':remember?'Tersimpan di browser ini · Jangan gunakan perangkat bersama.':'Mode sementara · Data hilang saat meninggalkan halaman.')
+ txt('days',d>0?d+' hari menuju gajian':'Periode selesai')
+ txt('daily',d>0?rp(Math.max(0,left)/d):'Atur gaji lagi')
+ txt('free',left<0?'Kurang '+rp(-left):rp(left))
+ txt('voice',d<=0?'Mulai periode baru di Atur gaji.':left<=0?'Cek lagi kebutuhan wajib dan pengeluaran yang bisa ditunda.':({Friendly:'Pelan-pelan, yang penting cukup sampai gajian.',Professional:'Anggaran dihitung ulang setiap transaksi.',Sarcastic:'Gratis ongkir tetap bayar barangnya.',Brutal:'Tutup keranjang. Buka kalkulator.'})[model.tone])
+ $('mouth').setAttribute('d',left<=0?'M50 109q17 -21 35 0':'M50 99q17 21 35 0')
+ txt('lesson',left<=0?'Fokus dulu ke kebutuhan pokok.':model.save===0?'Coba tentukan target dana cadangan kecil.':'Uji dampak satu pembelian sebelum checkout.')
+ $('historyList').replaceChildren()
+ model.list.forEach((t,i)=>{let row=document.createElement('div'),b=document.createElement('button'),span=document.createElement('span');row.className='row';span.textContent=t.note+' · '+t.cat+' '+rp(t.amount);b.textContent='Hapus';b.onclick=()=>{model.list.splice(i,1);sync()};row.append(span,b);$('historyList').append(row)})
+ $('health').replaceChildren()
+ for(let c of ['Kebutuhan','Keinginan']){let el=document.createElement('div');el.className='row';el.textContent=c+' · '+rp(model.list.reduce((s,t)=>s+(t.cat===c?t.amount:0),0));$('health').append(el)}
+ simulate()
+}
+$('entry').onsubmit=e=>{e.preventDefault();if(calc()[1]<=0)return show(1);model.list.unshift({cat:$('cat').value,amount:+$('cash').value,note:$('note').value});e.target.reset();sync()}
+$('plan').onsubmit=e=>{e.preventDefault();if(model.demo)model.list=[];model.demo=false;for(let k of ['balance','bill','save'])model[k]=+$(k).value;model.date=$('date').value;model.tone=$('tone').value;remember=$('persist').checked;sync();show(0)}
+$('reset').onclick=()=>{if(confirm('Hapus rencana dan semua transaksi planner di browser ini?')){model={balance:0,bill:0,save:0,date:next(30),tone:'Friendly',list:[],demo:false};remember=false;sync();fields()}}
+function simulate(){
+ let [left,d]=calc(),v=k=>+$(k).value,ok=(...ks)=>ks.every(k=>$(k).value!==''&&$(k).validity.valid&&Math.abs(v(k))<=1e12),rest=left-v('price')
+ $('impact').textContent=!ok('price')?'Cek harga.':d<=0?'Perbarui periode.':rest<0?'Kurang '+rp(-rest):'Sisa '+rp(rest)+' · '+rp(rest/d)+'/hari'
+ let m=v('years')*12,r=v('rate')/1200,a=v('deposit')
+ $('future').textContent=ok('deposit','rate','years')?'Setoran '+rp(a*m)+' · Estimasi '+rp(a*(r?Math.expm1(m*Math.log1p(r))/r:m)):'Cek setoran, hasil (−100 sampai 50%) dan durasi (1–50 tahun).'
+ let g=v('salary');$('split').textContent=ok('salary')?'Kebutuhan '+rp(g*.5)+' · Keinginan '+rp(g*.3)+' · Masa depan '+rp(g*.2):'Cek gaji.'
+}
+document.querySelectorAll('section:nth-of-type(n+3) input').forEach(el=>el.oninput=simulate)
+fields();render();show(0);setInterval(()=>{if($('date').min!==next(1)){render();$('date').min=next(1)}},60000)
+</script></html>
